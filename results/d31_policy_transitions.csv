@@ -1,0 +1,7 @@
+Family,Group,MONITOR to VERIFY,Total samples,Reassignment (%)
+MQTT,Known attacks,264,232571,0.11351372269113517
+MQTT,Unseen attacks,12736,63715,19.989013576080986
+MQTT,Benign traffic,0,0,
+Reconnaissance,Known attacks,66,237976,0.027733889131677143
+Reconnaissance,Unseen attacks,1027,27676,3.7107963578551812
+Reconnaissance,Benign traffic,0,0,

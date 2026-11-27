@@ -1,0 +1,3 @@
+Family,Features,Training Samples,Validation Samples,Test Samples,Known Classes,Withheld Classes in Encoder
+MQTT,45,1085326,232570,296286,16,0
+Reconnaissance,45,1110554,237976,265652,17,0

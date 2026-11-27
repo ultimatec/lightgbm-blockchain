@@ -1,0 +1,5 @@
+Metric,N,Mean_ms,Median_ms,P95_ms,Std_ms,Min_ms,Max_ms,Success_Rate_Percent
+Detection_ms,20,1.031,1.04,1.314,0.173,0.79,1.485,100.0
+Blockchain_Stage_ms,20,1727.065,1482.178,2718.809,643.579,853.106,2723.645,100.0
+Post_Confirmation_to_Firewall_ms,20,6470.935,6697.105,7869.316,991.987,4597.696,8126.205,100.0
+Total_End_to_End_ms,20,8199.031,8248.416,9303.017,662.817,7003.597,9405.773,100.0

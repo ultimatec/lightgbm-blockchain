@@ -1,0 +1,8 @@
+Family,Predicted class,Samples
+MQTT,Recon-VulScan_test,10520
+MQTT,Benign_test,9741
+MQTT,Recon-Port_Scan_test,2371
+MQTT,Recon-OS_Scan_test,1987
+MQTT,Recon-Ping_Sweep_test,368
+Reconnaissance,Benign_test,2437
+Reconnaissance,MQTT-Malformed_Data_test,198

@@ -6,8 +6,7 @@ SEED = 42
 random.seed(SEED)
 
 # Load your dataset
-df = pd.read_csv(
-    "D:/Intensive Period/Review_IEEE_IoT/CIC_IoMT_2024_WiFi_MQTT_test.csv")
+df = pd.read_csv("data/CIC_IoMT_2024_WiFi_MQTT_test.csv")
 
 # Define the severity scores based on the attack class
 severity_scores = {
@@ -58,7 +57,7 @@ df['Destination_IP'] = df['label'].apply(lambda x: generate_ip())
 
 # Save the updated dataframe
 df.to_csv(
-    'D:/Intensive Period/Review_IEEE_IoT/updated_dataset_with_ips.csv', index=False)
+    'data/updated_dataset_with_ips.csv', index=False)
 
 print("Dataset successfully updated with Severity Scores and Synthetic IPs.")
 print(df[['label', 'Severity_Score', 'Source_IP', 'Destination_IP']].head(10))

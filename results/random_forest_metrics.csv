@@ -1,0 +1,2 @@
+Model,Accuracy,Precision_weighted,Recall_weighted,F1_weighted,Training_time_seconds,Inference_time_total_seconds,Inference_time_per_sample_ms,Model_size_bytes,Model_size_MB,FLOPs_per_sample_approx,Total_FLOPs_test_approx,Number_test_samples
+random_forest,0.9812268329702326,0.9812678212267774,0.9812268329702326,0.98117270760673,31.2308910000138,3.2520537999807857,0.006715581253638653,1415150730,1349.5929050445557,16390.0,7936939450.0,484255

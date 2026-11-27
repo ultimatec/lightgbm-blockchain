@@ -1,0 +1,4 @@
+Group,Samples,Predicted Malicious (%),Predicted Benign (%)
+Known attacks,232624,99.95,0.05
+Unseen attacks,25753,98.54,1.46
+Benign traffic,5641,2.2,97.8

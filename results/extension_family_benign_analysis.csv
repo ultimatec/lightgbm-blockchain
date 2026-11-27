@@ -1,0 +1,3 @@
+Withheld Family,Benign Samples,Benign Flagged Uncertain (%),Benign Predicted Malicious (%),Missed Unseen Flagged Uncertain (%),Uncertain Benign Count
+MQTT,5641,1.61,1.05,96.9,91
+Reconnaissance,5641,0.71,0.8,41.65,40

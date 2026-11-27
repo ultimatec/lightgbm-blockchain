@@ -1,0 +1,2 @@
+Timestamp,Configuration,Sample_Index,Predicted_Class,Confidence,Severity,Synthetic_Source_IP,Transaction_Hash,Transaction_Status,Block_Number,Detection_ms,Blockchain_Stage_ms,Post_Confirmation_to_Firewall_ms,Total_End_to_End_ms,Result
+2026-10-11T15:48:03,Original_LightGBM_Hash_Verified_Firewall,0,TCP_IP-DDoS-ICMP2_test,0.986964,10,192.168.250.251,935a387a6df853474221a39ae626f40322bad17176071ba56ade486da289617a,1,1813505,1.162,2513.878,8918.517,11433.556,success

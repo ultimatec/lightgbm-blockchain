@@ -1,0 +1,7 @@
+Family,Group,Samples,BLOCK (%),VERIFY (%),MONITOR (%),Estimated VERIFY samples
+MQTT,Known attacks,226930,92.79,5.36,1.85,12163
+MQTT,Unseen attacks,63715,8.6,52.18,39.22,33246
+MQTT,Benign traffic,5641,0.16,0.05,99.79,3
+Reconnaissance,Known attacks,232335,95.44,4.43,0.13,10292
+Reconnaissance,Unseen attacks,27676,50.59,39.89,9.52,11040
+Reconnaissance,Benign traffic,5641,0.43,0.07,99.5,4

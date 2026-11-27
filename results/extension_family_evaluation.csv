@@ -1,0 +1,3 @@
+Withheld Family,Known Accuracy (%),Known Attack Detection (%),Unseen Attack Detection (%),Unseen Uncertain (%),Unseen Confident (%),Benign False Positive (%)
+MQTT,97.88,99.95,84.71,72.17,27.83,1.05
+Reconnaissance,98.11,99.97,91.19,43.6,56.4,0.8

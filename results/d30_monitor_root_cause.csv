@@ -1,0 +1,3 @@
+Family,Unseen MONITOR samples,Low-confidence MONITOR,High-confidence MONITOR,Low predicted severity (%),Median prediction margin
+MQTT,24987,12664,12323,100.0,0.6083017062468901
+Reconnaissance,2635,1070,1565,100.0,0.8107776646720689

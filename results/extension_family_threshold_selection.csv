@@ -1,0 +1,3 @@
+Family,Validation Accuracy (%),Selected Threshold,Incorrect Flagged (%),Correct Flagged (%),Status
+MQTT,97.93,0.75,88.43,3.62,Criteria met
+Reconnaissance,98.11,0.65,86.64,2.79,Criteria met

@@ -1,0 +1,7 @@
+Family,Group,Samples,Original Block (%),Proposed Block (%),Blocks Deferred
+MQTT,Known attacks,226930,98.15,92.79,12171
+MQTT,Unseen attacks,63715,60.78,8.6,33247
+MQTT,Benign traffic,5641,0.21,0.16,3
+Reconnaissance,Known attacks,232335,99.87,95.44,10295
+Reconnaissance,Unseen attacks,27676,90.48,50.59,11040
+Reconnaissance,Benign traffic,5641,0.5,0.43,4

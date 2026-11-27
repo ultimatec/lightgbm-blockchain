@@ -1,0 +1,9 @@
+Family,Attack group,Framework,Attack blocking (%),Benign false blocking (%)
+Mqtt,Known attacks,Original,98.15,0.21
+Mqtt,Known attacks,Proposed,92.79,0.16
+Mqtt,Unseen attacks,Original,60.78,0.21
+Mqtt,Unseen attacks,Proposed,8.6,0.16
+Reconnaissance,Known attacks,Original,99.87,0.5
+Reconnaissance,Known attacks,Proposed,95.44,0.43
+Reconnaissance,Unseen attacks,Original,90.48,0.5
+Reconnaissance,Unseen attacks,Proposed,50.59,0.43

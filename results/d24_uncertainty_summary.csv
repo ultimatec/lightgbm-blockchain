@@ -1,0 +1,2 @@
+Total samples,Correct predictions,Incorrect predictions,Margin threshold,Incorrect predictions flagged (%),Correct predictions flagged (%)
+264018,233395,30623,0.7,15.132416810893773,3.4850789434220957

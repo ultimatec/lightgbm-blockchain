@@ -1,32 +1,27 @@
-# ---- Secrets (NEVER commit) ----
+# ---- Large datasets ----
+data/
+*.parquet
+wustl-ehms-2020 dataset.csv
+updated_dataset_with_ips.csv
+CIC_IoMT_2024_WiFi_MQTT_test.csv
+
+# ---- Private credentials ----
+.purechain_private_key
 .env
 *.env
 *.key
 secrets.*
 
-# ---- Dataset files (download separately; see README) ----
-*.csv
-*.parquet
-updated_dataset_with_ips.csv
-
-# ---- Trained models / artifacts ----
-*.keras
-*.h5
-*.pkl
-*.joblib
-lightgbm_model.txt
-temp_lstm_model.keras
-
-# ---- Python ----
+# ---- Python environment ----
+.venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .eggs/
 build/
 dist/
-.venv/
-venv/
-env/
 
 # ---- Jupyter ----
 .ipynb_checkpoints/
@@ -36,6 +31,5 @@ env/
 Thumbs.db
 .vscode/
 .idea/
-
-# ---- Optional: generated figures (uncomment to exclude) ----
-# *.png
+X_train_scaled.pkl
+X_test_scaled.pkl

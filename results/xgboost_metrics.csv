@@ -1,0 +1,2 @@
+Model,Accuracy,Precision_weighted,Recall_weighted,F1_weighted,Training_time_seconds,Inference_time_total_seconds,Inference_time_per_sample_ms,Model_size_bytes,Model_size_MB,FLOPs_per_sample_approx,Total_FLOPs_test_approx,Number_test_samples
+xgboost,0.9810141351147639,0.9814112372043429,0.9810141351147639,0.9810392874419674,83.76173019997077,1.447280900029,0.002988675181524197,11312069,10.788029670715332,1600,774808000,484255

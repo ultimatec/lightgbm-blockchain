@@ -1,0 +1,8 @@
+Family,Predicted Severity,Deferred Decisions,Known Attacks,Unseen Attacks,Benign Traffic
+MQTT,7,26287,47,26237,3
+MQTT,9,14502,7647,6855,0
+MQTT,10,4632,4477,155,0
+Reconnaissance,7,5312,48,5261,3
+Reconnaissance,8,6,4,2,0
+Reconnaissance,9,12572,6794,5777,1
+Reconnaissance,10,3449,3449,0,0
