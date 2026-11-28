@@ -1,245 +1,127 @@
-# Decentralized Intrusion Detection and Prevention Leveraging Lightweight ML for Securing IoMT Networks
+# Reliable Decentralized Intrusion Detection and Verified Automated Enforcement for IoMT Networks
 
-Official source code for the paper:
+**INSE 6180 – Security Project, Fall 2026**  
+**Authors:** Abubakar Danasabe and Bella Isimbi Mulindabigwi  
+**Professor:** Prof. Nizar Bouguila  
+**Concordia University**
 
-> **Decentralized Intrusion Detection and Prevention Leveraging Lightweight ML Model for Securing IoMT Networks**
-> S. K. Ghosh, M. Golam, S. Bin Noor, J.-M. Lee, and D.-S. Kim
-> *IEEE Internet of Things Journal*, 2026. DOI: `10.1109/JIOT.2026.3707196`
+## Project Overview
 
-This repository provides the complete, reproducible implementation of a **closed-loop, blockchain-empowered intrusion detection and prevention framework** for the Internet of Medical Things (IoMT). The framework couples a lightweight **LightGBM** classifier with a **permissioned blockchain (Pure Chain)** and an **automated firewall enforcement** module, delivering a verifiable detection-to-response pipeline.
+This project reproduces and extends an existing LightGBM-based intrusion detection and prevention framework for IoMT networks using blockchain and automated firewall enforcement.
 
----
+Our work extends the original framework by incorporating prediction-margin-based uncertainty estimation, unseen attack evaluation, risk-aware response decisions, and hash-verified IP-specific firewall enforcement.
 
-## Framework overview
+The experiments investigate the reliability of detection and automated response, particularly when encountering previously unseen attacks.
 
-The pipeline integrates four functional layers and runs as an end-to-end loop from detection to mitigation:
+## Project Contributions
 
-```
-   IoMT traffic (CIC-IoMT 2024)
-            │
-            ▼
- ┌─────────────────────────┐   1. Detection
- │  LightGBM IDS            │   multi-class flow classification (21 classes)
- │  (lightweight, 3.22 MB)  │   → threat type + severity score + entity (IP) hash
- └─────────────────────────┘
-            │ logAlert(threatId, threatType, severity, entityHash)
-            ▼
- ┌─────────────────────────┐   2. Immutable logging
- │  Pure Chain smart        │   keccak256-hashed IP logged on-chain
- │  contract (PoA²)         │   severity ≥ 7  →  entity marked blocked
- └─────────────────────────┘   emits AlertLogged / ResponseTriggered / Blocked
-            │ polls AlertLogged events every 5 s
-            ▼
- ┌─────────────────────────┐   3. Enforcement
- │  Python firewall agent   │   decodes entityHash, applies OS-level
- │  (netsh advfirewall)     │   firewall rule for severity ≥ 7
- └─────────────────────────┘
-```
-
----
-
-## Repository structure
-
-| File | Role | Paper section |
-|------|------|---------------|
-| `dataset_add.py` | Adds per-class **severity scores** and **synthetic RFC-1918 source/destination IPs** to the dataset (IPs are used only for firewall routing, **never** as model features). | §IV-B, Table III |
-| `Hybrid_model_updated.ipynb` | Main notebook: preprocessing, **LightGBM** (proposed IDS), **LSTM** and **Hybrid (LGBM+LSTM)** baselines, evaluation, figures, and on-chain alert logging via Web3. | §IV-C/D, §V-A/D/E, Tables V–VI |
-| `xgboost_svm_rf.py` | **XGBoost**, **Random Forest**, and **SVM (RBF)** comparison baselines under the identical pipeline. | §IV-D, Table VI |
-| `smart_contract.sol` | `IntrusionBlockerWithResponse` — Solidity contract for severity-aware alert logging and on-chain blocking. | §III-G, Algorithm 1 |
-| `firewall_agent_separate.py` | Standalone agent that polls the contract and enforces Windows firewall rules. **Run as Administrator.** | §III-H, Algorithm 2 |
-| `purechain_metrics.py` | Blockchain benchmark: gas cost, transaction latency, throughput (TPS). | §V-I, Table VII |
-| `stress_test.py` | Sequential + concurrent load/stress test of the detection-to-response pipeline. **Run as Administrator.** | §V-K/L, Tables VIII–X |
-| `ip_sensitivity_test.py` | IP-class (A/B/C) firewall rule-application sensitivity study. **Run as Administrator.** | §IV-B, Table IV |
-
----
+- Reproduction of the original intrusion detection framework.
+- Prediction-margin-based uncertainty estimation.
+- Unseen MQTT and reconnaissance attack evaluation.
+- Three-way response policy: Allow, Monitor, and Block.
+- Hash-verified automated firewall enforcement.
+- Evaluation of response latency, false mitigation, threshold sensitivity, and security–safety trade-offs.
 
 ## Dataset
 
-The framework is evaluated on the **CIC-IoMT 2024** benchmark (WiFi + MQTT traffic), a public dataset from the Canadian Institute for Cybersecurity (UNB).
+The experiments use the CICIoMT2024 WiFi and MQTT dataset.
 
-- Source: Canadian Institute for Cybersecurity — *CICIoMT2024* (https://www.unb.ca/cic/datasets/).
-- Reference: S. Dadkhah et al., *"CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT," Internet of Things*, vol. 28, 101351, 2024.
-- File used: `CIC_IoMT_2024_WiFi_MQTT_test.csv` (treated as the full dataset, then re-split). After cleaning, **45 numerical features** and **1,614,182 samples** are retained.
+Download: https://www.unb.ca/cic/datasets/
 
-**Note on IP addresses.** The original CIC-IoMT 2024 capture anonymizes IP headers, so `dataset_add.py` generates **synthetic** Class A/B/C private IPs purely as routing identifiers for the firewall demonstration. These synthetic IPs and the derived `Severity_Score` are **excluded from the ML feature set** to prevent any training bias / leakage.
+The original dataset and large processed training and testing files are excluded from this repository due to their size.
 
-Download the dataset and update the file path at the top of each script/notebook before running.
+## Installation and Execution
 
----
+Follow the steps below in order.
 
-## Requirements
-
-- **Python 3.10+**
-- **Windows 10/11** for the firewall-enforcement and stress-test scripts (they use `netsh advfirewall`). The detection/training code itself is OS-independent. *On Linux, the equivalent `iptables`/`ufw` rules apply.*
-- Access to a **Pure Chain** (Ethereum-compatible PoA²) RPC endpoint for the blockchain components.
-
-Install the Python dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-`requirements.txt`:
-```
-pandas
-numpy
-scikit-learn
-lightgbm
-xgboost
-tensorflow
-scipy
-matplotlib
-seaborn
-web3>=7.0
-```
-
----
-
-## Setup: blockchain credentials (no key is included)
-
-For security, **no private key is shipped in this repository.** The blockchain scripts contain a placeholder (`# ← your real key`). Supply your own key before running any on-chain component.
-
-**Recommended — environment variable** (do not hardcode):
+### 1. Install dependencies
 
 ```powershell
-# PowerShell
-$env:PURECHAIN_KEY = "your_private_key_here"
-```
-```python
-import os
-private_key = os.environ["PURECHAIN_KEY"]
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install notebook
 ```
 
-Update the following near the top of `purechain_metrics.py`, `stress_test.py`, and the relevant notebook cells:
+### 2. Prepare the dataset
 
-| Variable | Description |
-|----------|-------------|
-| `private_key` / `PRIVATE_KEY` | Your funded Pure Chain account key (keep secret). |
-| `account` / `ACCOUNT` | The public address derived from your key. |
-| `contract_address` | Address of your deployed `IntrusionBlockerWithResponse` contract. |
-| `rpc_url` | Your Pure Chain RPC endpoint. |
+Download the dataset and update the dataset paths in the scripts and notebook.
 
----
-
-## Usage
-
-Run in the following order to reproduce the full pipeline.
-
-### 1. Prepare the dataset
-```bash
+```powershell
 python dataset_add.py
 ```
-Produces the dataset with `Severity_Score`, `Source_IP`, and `Destination_IP` columns.
 
-### 2. Train and evaluate the models
-Open and run the notebook for the proposed LightGBM IDS and the LSTM / Hybrid models:
-```bash
+### 3. Run the main notebook
+
+```powershell
 jupyter notebook Hybrid_model_updated.ipynb
 ```
-Run the gradient-boosting / classical baselines:
-```bash
+
+The notebook contains the baseline reproduction, model training, uncertainty estimation, unseen attack experiments, response policy evaluation, and experimental analysis.
+
+Execute the relevant cells sequentially.
+
+### 4. Run the comparative models
+
+```powershell
 python xgboost_svm_rf.py
 ```
-These produce the accuracy/F1, latency, model-size, and per-class metrics, plus the confusion matrices and feature-importance plots.
 
-### 3. Deploy the smart contract
-Deploy `smart_contract.sol` (Solidity `^0.8.0`) to your Pure Chain network — e.g. via Remix or your preferred toolchain — passing the constructor argument:
-```
-_severityThreshold = 7
-```
-Record the deployed contract address and set it in the scripts.
+### 5. Configure the blockchain
 
-### 4. Log alerts on-chain
-Run the blockchain-logging cells in `Hybrid_model_updated.ipynb` to submit detected alerts to the contract via `logAlert(...)`.
+Configure the Pure Chain RPC endpoint and your own account credentials. Deploy the smart contract and update the contract address in the relevant scripts.
 
-### 5. Start the firewall enforcement agent — **as Administrator**
-`firewall_agent_separate.py` adds OS-level firewall rules with `netsh advfirewall`, which **requires elevated privileges**.
+The deployment script and contract ABI are provided in the repository.
 
-> **Open PowerShell as Administrator** (right-click PowerShell → *Run as administrator*), then:
+### 6. Run the verified firewall agent
+
+Open PowerShell as Administrator:
+
 ```powershell
-$env:PURECHAIN_KEY = "your_private_key_here"   # if needed
-python firewall_agent_separate.py
+python firewall_agent_hash_verified.py
 ```
-The agent polls `AlertLogged` events every 5 seconds and blocks any entity with severity ≥ 7. Without administrator rights, `netsh` will fail to add rules.
 
-### 6. (Optional) Reproduce the benchmarks
+Windows administrator privileges are required for firewall enforcement. Use an isolated testing environment.
+
+### 7. Run the performance experiments
+
+After configuring the blockchain and firewall components, the following scripts can be used for additional evaluation:
+
 ```powershell
-python purechain_metrics.py        # gas, latency, TPS (Table VII)
-python stress_test.py              # sequential + concurrent load (Tables VIII–X) — Administrator
-python ip_sensitivity_test.py      # IP-class firewall latency (Table IV) — Administrator
-```
-`stress_test.py` and `ip_sensitivity_test.py` also issue `netsh` commands and must be run in an **Administrator** PowerShell.
-
----
-
-## Smart contract
-
-**`IntrusionBlockerWithResponse`** (Solidity `^0.8.0`), deployed on a permissioned, Ethereum-compatible Pure Chain network under PoA² consensus.
-
-**Key functions**
-- `logAlert(uint threatId, string threatType, uint severity, bytes32 entityHash)` — logs an alert; auto-blocks the entity if `severity ≥ severityThreshold`. *(owner only)*
-- `isBlocked(bytes32 entityHash) → bool` — query blocked state.
-- `unblockEntity(bytes32 entityHash)` — unblock an entity. *(owner only)*
-- `updateSeverityThreshold(uint newThreshold)` — update the threshold. *(owner only)*
-
-**Events:** `AlertLogged`, `ResponseTriggered`, `Blocked`, `Unblocked`.
-
-Source IPs are hashed with **keccak256** before submission so raw identifiers are never written on-chain. The contract was verified with SolidityScan (security score **97/100, Low Risk**).
-
----
-
-## Results (summary)
-
-Model comparison on CIC-IoMT 2024 (mean over 5 seeds; see paper Table VI):
-
-| Model | Accuracy | F1 | Inference (ms/sample) | Size (MB) |
-|-------|---------:|---:|----------------------:|----------:|
-| **LightGBM (proposed)** | **97.9%** | **97.9%** | **0.003** | **3.22** |
-| XGBoost | 98.0% | 98.0% | 0.007 | 12.27 |
-| Random Forest | 98.1% | 98.1% | 0.009 | 1,350 |
-| LSTM | 91.8% | 91.8% | 0.169 | 15.09 |
-| Hybrid (LGBM+LSTM) | 97.9% | 97.9% | 0.191 | 18.31 |
-| SVM (RBF) | 64.0% | 57.0% | 52.256 | 361.8 |
-
-Blockchain (Pure Chain): ~45 ms average `logAlert` latency, 66.85 TPS throughput, gas 23,314–27,627 units; end-to-end detection-to-response latency ≈ 73 ms.
-
----
-
-## Security and responsible use
-
-- **No private keys are included** in this repository. Use your own credentials and keep them out of version control (use environment variables / a git-ignored `.env`).
-- The account and contract addresses in the code refer to a **private, permissioned** test network and are safe to publish, but you should deploy and point to **your own** contract for any real use.
-- The synthetic IP addresses exist only to demonstrate firewall enforcement; deploy with authentic packet sources for production.
-
----
-
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@ARTICLE{11579356,
-  author={Ghosh, Subroto Kumar and Golam, Mohtasin and Noor, Sium Bin and Lee, Jae Min and Kim, Dong-Seong},
-  journal={IEEE Internet of Things Journal}, 
-  title={Decentralized Intrusion Detection and Prevention Leveraging Lightweight ML Model for Securing IoMT Networks}, 
-  year={2026},
-  volume={},
-  number={},
-  pages={1-1},
-  keywords={Modeling;Internet of Things;Intrusion detection;Timing;IP networks;Signal detection;Firewalls (computing);Training;Accuracy;TCP;Intrusion Detection;IoMT;LightGBM;Blockchain-Empowered;Real-Time Threat Mitigation;Smart Contract Enforcement},
-  doi={10.1109/JIOT.2026.3707196}}
-
+python firewall_latency_d17.py
+python end_to_end_latency_d18.py
+python end_to_end_latency_d19.py
 ```
 
----
+## Main Project Files
+
+| File | Description |
+|---|---|
+| Hybrid_model_updated.ipynb | Main notebook and extension experiments |
+| dataset_add.py | Dataset preparation |
+| xgboost_svm_rf.py | Comparative ML models |
+| smart_contract.sol | Smart contract source |
+| deploy_contract.py | Contract deployment |
+| firewall_agent_hash_verified.py | Verified firewall enforcement |
+| real_pipeline_test.py | Integrated pipeline testing |
+| results/ | Experimental results, figures and extension models |
+| Final Project Presentation slide.pptx | Project presentation |
+
+## Experimental Results
+
+The trained models, experimental results, CSV files, and generated figures are included in the repository. Additional evaluation results are available in the `results/` directory.
+
+## Original Work
+
+This project builds upon the following paper:
+
+S. K. Ghosh et al., "Decentralized Intrusion Detection and Prevention Leveraging Lightweight ML Model for Securing IoMT Networks," IEEE Internet of Things Journal, 2026.
+
+- Paper: https://doi.org/10.1109/JIOT.2026.3707196
+- Original implementation: https://github.com/Subroto43/lightgbm-blockchain-iomt-ids
+
+We acknowledge the original authors for making their implementation available.
 
 ## License
 
-Released under the **MIT License** (consistent with the smart contract's SPDX identifier). Add a `LICENSE` file to the repository, or change this if you prefer a different license.
-
----
-
-## Acknowledgment
-
-This work was partly supported by Innovative Human Resource Development for Local Intellectualization program through the IITP grant funded by the Korea government (MSIT) (IITP-2026-RS-2020-II201612, 20%) and by Priority Research Centers Program through the NRF funded by the MEST (2018R1A6A1A03024003, 20%) and by the MSIT, Korea, under the ITRC support program (IITP-2026-RS-2024-00438430, 20%) and by Basic Science Research Program through the National Research Foundation of Korea(NRF) funded by the Ministry of Education(RS-2025-25431637, 20%), and the regional innovation system & education (RISE)-(Idea Start-up Valley) program through the Gyeongbuk RISE Center, funded by the Ministry of Education (MOE) and the Gyeongsangbuk-do, Republic of Korea(2026-rise-15-105, 20%)
-```
+The original MIT License is retained.
