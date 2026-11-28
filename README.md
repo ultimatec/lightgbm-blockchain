@@ -2,7 +2,7 @@
 
 **INSE 6180 – Security Project, Fall 2026**  
 **Authors:** Abubakar Danasabe and Bella Isimbi Mulindabigwi  
-**Professor:** Prof. Nizar Bouguila  
+
 **Concordia University**
 
 ## Project Overview
