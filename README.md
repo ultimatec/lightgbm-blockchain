@@ -3,8 +3,6 @@
 **INSE 6180 – Security Project, Fall 2026**  
 **Authors:** Abubakar Danasabe and Bella Isimbi Mulindabigwi  
 
-**Concordia University**
-
 ## Project Overview
 
 This project reproduces and extends an existing LightGBM-based intrusion detection and prevention framework for IoMT networks using blockchain and automated firewall enforcement.
